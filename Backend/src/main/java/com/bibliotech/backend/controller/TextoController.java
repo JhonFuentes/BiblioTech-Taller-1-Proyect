@@ -293,7 +293,7 @@ public class TextoController {
         Optional<Texto> opt = textoRepository.findById(id);
         if (opt.isEmpty()) return ResponseEntity.notFound().build();
         actualizarEstadoTexto(id, 0);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Texto dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -301,7 +301,7 @@ public class TextoController {
         Optional<Texto> opt = textoRepository.findById(id);
         if (opt.isEmpty()) return ResponseEntity.notFound().build();
         actualizarEstadoTexto(id, 1);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Texto habilitado satisfactoriamente"));
     }
 
     @PostMapping("/uploadDocumento")

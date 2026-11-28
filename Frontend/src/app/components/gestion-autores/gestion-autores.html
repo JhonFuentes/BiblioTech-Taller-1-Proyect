@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700">
-  <!-- Cabecera y Filtros (B-9) -->
+  <!-- Cabecera y Filtros -->
   <div
     class="bg-white/70 backdrop-blur-md rounded-2xl p-4 md:p-5 shadow-sm border border-white/50 flex flex-col gap-4 mb-4">
     <div class="flex items-center gap-3">
@@ -37,7 +37,7 @@
         </label>
       </div>
 
-      <!-- Botón uevo Autor -->
+      <!-- Botón Nuevo Autor -->
       <button
         class="w-full sm:w-auto shrink-0 bg-[#3E6D9C] hover:bg-[#5FB0C9] text-white border-none py-2.5 px-4 rounded-lg font-semibold text-sm cursor-pointer transition-all duration-200 shadow-[0_4px_12px_rgba(62,109,156,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2"
         (click)="abrirAdicionar()">
@@ -197,7 +197,7 @@
   </div>
 </div>
 
-<!-- Modal Adicionar / Modificar Autor (B-9.1 y B-9.2) -->
+<!-- Modal Adicionar / Modificar Autor -->
 <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 transition-opacity p-4"
   *ngIf="showFormModal">
   <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-white/50 transform transition-all text-left">
@@ -262,7 +262,7 @@
   </div>
 </div>
 
-<!-- Modal Visualizar / Imprimir (V) -->
+<!-- Modal Visualizar / Imprimir -->
 <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 transition-opacity p-4 print:p-0 print:bg-white print:backdrop-blur-none"
   *ngIf="showVerModal && autorAver">
   <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-white/50 transform transition-all text-left print:shadow-none print:border-none print:w-full print:p-0 print:max-h-none">
@@ -323,7 +323,7 @@
   </div>
 </div>
 
-<!-- Diálogo General de Confirmación y Avisos (B-5) -->
+<!-- Diálogo General de Confirmación y Avisos -->
 <app-ventana-dialogo
   [show]="showConfirmDialog"
   [tipo]="dialogTipo"

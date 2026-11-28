@@ -42,12 +42,12 @@ export class GestionAreas implements OnInit {
     this.menuAccionesAbierto = null;
   }
 
-  // Modals state
+  // Modales
   showFormModal = false;
   editMode = false;
   currentArea: Area = { nombre: '' };
 
-  // Confirmation dialog (B-5)
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
@@ -65,12 +65,20 @@ export class GestionAreas implements OnInit {
       if (width < 640) {
         this.itemsPorPagina = 5; // Móvil: 5 filas
       } else {
-        this.itemsPorPagina = 10; // Tablet y Escritorio: 10 filas (B-6 PDF)
+        this.itemsPorPagina = 10; // Tablet y Escritorio: 10 filas
       }
       if (this.paginaActual > this.totalPaginas) {
         this.paginaActual = Math.max(1, this.totalPaginas);
       }
     }
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {
@@ -140,14 +148,14 @@ export class GestionAreas implements OnInit {
     return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
   }
 
-  // B-6.1 Adicionar
+  // Adicionar
   abrirAdicionar() {
     this.editMode = false;
     this.currentArea = { nombre: '' };
     this.showFormModal = true;
   }
 
-  // B-6.2 Modificar
+  // Modificar
   abrirModificar(a: Area) {
     this.editMode = true;
     this.currentArea = { ...a };
@@ -215,7 +223,10 @@ export class GestionAreas implements OnInit {
       this.showConfirmDialog = false;
       if (a.coda) {
         this.areaService.eliminar(a.coda).subscribe({
-          next: () => this.cargarAreas(),
+          next: (res) => {
+            this.cargarAreas();
+            this.mostrarExito(res?.message || 'Área dada de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja área')
         });
       }
@@ -228,7 +239,10 @@ export class GestionAreas implements OnInit {
       this.showConfirmDialog = false;
       if (a.coda) {
         this.areaService.habilitar(a.coda).subscribe({
-          next: () => this.cargarAreas(),
+          next: (res) => {
+            this.cargarAreas();
+            this.mostrarExito(res?.message || 'Área habilitada satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar área')
         });
       }

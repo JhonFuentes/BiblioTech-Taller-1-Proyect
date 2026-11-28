@@ -107,7 +107,7 @@ public class EditorialController {
         Editorial actual = opt.get();
         actual.setEstado(0);
         editorialRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Editorial dada de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -119,6 +119,6 @@ public class EditorialController {
         Editorial actual = opt.get();
         actual.setEstado(1);
         editorialRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Editorial habilitada satisfactoriamente"));
     }
 }

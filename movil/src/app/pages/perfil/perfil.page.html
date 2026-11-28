@@ -1,0 +1,92 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #2A2F63; --color: #ffffff; padding: 4px 8px;">
+    <div slot="start" style="display: flex; align-items: center; gap: 10px; padding-left: 8px;">
+      <img src="assets/Logo_BiblioTech.png" alt="Logo" width="34" height="34"
+        style="width: 34px; height: 34px; object-fit: contain; background: #ffffff; border-radius: 9px; padding: 3px;" />
+      <span style="font-weight: 800; font-size: 17px; color: #ffffff;">Mi Perfil</span>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button (click)="theme.toggle()" title="Cambiar modo oscuro/claro">
+        <ion-icon [name]="theme.isDark ? 'sunny-outline' : 'moon-outline'" style="color: #A7E0DB; font-size: 20px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="app-content">
+  <div style="padding: 18px; max-width: 500px; margin: 0 auto;">
+    <div *ngIf="usuario" class="glass-card" style="padding: 24px; text-align: center;">
+      <!-- Imagen de Perfil con Botón para Cambiar Foto -->
+      <div style="position: relative; width: 100px; height: 100px; margin: 0 auto 12px;">
+        <img [src]="getFoto(usuario.foto)" alt="Avatar" width="100" height="100"
+          style="width: 100px; height: 100px; border-radius: 26px; object-fit: cover; border: 3px solid #A7E0DB; display: block; box-shadow: 0 4px 12px rgba(42,47,99,0.12);" />
+
+        <input type="file" id="movilFotoInput" accept=".jpg,.jpeg,.png,.webp" (change)="onFotoSelected($event)" style="display: none;" />
+        <label for="movilFotoInput" title="Cambiar foto de perfil"
+          style="position: absolute; right: -4px; bottom: -4px; width: 34px; height: 34px; border-radius: 12px; background: #3E6D9C; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+          <ion-icon name="camera-outline" style="font-size: 18px;"></ion-icon>
+        </label>
+      </div>
+
+      <button type="button" (click)="triggerFileInput()"
+        style="background: #E3F6F5; color: #2A2F63; border: 1px solid #A7E0DB; border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px;">
+        <ion-icon name="camera-outline"></ion-icon>
+        {{ subiendoFoto ? 'Actualizando foto...' : 'Cambiar Imagen de Perfil' }}
+      </button>
+
+      <h2 class="card-title" style="margin: 0 0 16px; font-size: 19px; font-weight: 800; color: #2A2F63;">{{ usuario.user }}</h2>
+
+      <!-- Datos Esenciales del Lector / Estudiante -->
+      <div class="info-box" style="text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; font-size: 13px; color: #334155; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px;">
+        <div class="card-divider" style="display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+          <span class="card-subtext" style="color: #64748b; font-weight: 600;">Usuario:</span>
+          <strong class="card-title" style="color: #2A2F63;">{{ usuario.username }}</strong>
+        </div>
+        <div class="card-divider" style="display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+          <span class="card-subtext" style="color: #64748b; font-weight: 600;">Cédula (CI):</span>
+          <strong class="card-title" style="color: #2A2F63;">{{ usuario.cedula || 'N/A' }}</strong>
+        </div>
+        <div class="card-divider" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+          <span class="card-subtext" style="color: #64748b; font-weight: 600;">Perfil:</span>
+          <span class="badge-pill" style="background: #E3F6F5; color: #2A2F63; border: 1px solid #A7E0DB;">
+            <ion-icon name="person-outline"></ion-icon> Lector / Estudiante
+          </span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="card-subtext" style="color: #64748b; font-weight: 600;">Apariencia:</span>
+          <button type="button" (click)="theme.toggle()"
+            style="background: #3E6D9C; color: #ffffff; border: none; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+            <ion-icon [name]="theme.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+            {{ theme.isDark ? 'Modo Claro' : 'Modo Oscuro' }}
+          </button>
+        </div>
+      </div>
+
+      <ion-button expand="block" color="danger" (click)="abrirModalLogout()" style="--border-radius: 12px; font-weight: 700;">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon> Cerrar Sesión
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Modal de Aviso (Foto actualizada / Error) con Fondo Claro Blur -->
+  <div *ngIf="showAvisoModal" class="modal-blur-overlay" (click)="showAvisoModal = false">
+    <div class="modal-blur-card" style="padding: 24px; max-width: 340px; text-align: center;" (click)="$event.stopPropagation()">
+      <h3 class="card-title" style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #2A2F63;">Perfil de Lector</h3>
+      <p class="card-subtext" style="margin: 0 0 18px; font-size: 13px; color: #475569;">{{ avisoMensaje }}</p>
+      <ion-button expand="block" (click)="showAvisoModal = false" style="--border-radius: 10px; font-weight: 700;">Aceptar</ion-button>
+    </div>
+  </div>
+
+  <!-- Modal Confirmar Cierre de Sesión con Fondo Claro Blur -->
+  <div *ngIf="showConfirmLogout" class="modal-blur-overlay" (click)="showConfirmLogout = false">
+    <div class="modal-blur-card" style="padding: 24px; max-width: 340px; text-align: center;" (click)="$event.stopPropagation()">
+      <h3 class="card-title" style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #2A2F63;">¿Cerrar Sesión?</h3>
+      <p class="card-subtext" style="margin: 0 0 18px; font-size: 13px; color: #475569;">¿Está seguro de salir de su cuenta de lector?</p>
+      <div style="display: flex; gap: 10px;">
+        <ion-button expand="block" fill="outline" style="flex: 1;" (click)="showConfirmLogout = false">Cancelar</ion-button>
+        <ion-button expand="block" color="danger" style="flex: 1;" (click)="confirmarLogout()">Salir</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+

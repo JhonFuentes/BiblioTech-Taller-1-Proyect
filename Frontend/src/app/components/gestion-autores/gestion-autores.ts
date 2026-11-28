@@ -63,21 +63,29 @@ export class GestionAutores implements OnInit {
     }
   }
 
-  // Modals state
+  // Modales
   showFormModal = false;
   editMode = false;
   currentAutor: Autor = { nombre: '', ap: '', am: '', genero: 'M' };
 
-  // View / Print modal (V)
+  // Modal Visualizar / Imprimir
   showVerModal = false;
   autorAver: Autor | null = null;
 
-  // Confirm dialog (B-5)
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
   confirmMensaje = '';
   confirmAccion: () => void = () => {};
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
+  }
 
   mostrarAviso(mensaje: string) {
     this.dialogTipo = 'aviso';
@@ -149,21 +157,21 @@ export class GestionAutores implements OnInit {
     return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
   }
 
-  // B-9.1 Adicionar
+  // Adicionar
   abrirAdicionar() {
     this.editMode = false;
     this.currentAutor = { nombre: '', ap: '', am: '', genero: 'M' };
     this.showFormModal = true;
   }
 
-  // B-9.2 Modificar
+  // Modificar
   abrirModificar(a: Autor) {
     this.editMode = true;
     this.currentAutor = { ...a };
     this.showFormModal = true;
   }
 
-  // [V] Visualizar e Imprimir
+  // Visualizar e Imprimir
   abrirVer(a: Autor) {
     this.autorAver = a;
     this.showVerModal = true;
@@ -240,26 +248,32 @@ export class GestionAutores implements OnInit {
     }
   }
 
-  // B-9.3 Eliminar (Baja lógica)
+  // Eliminar (Baja lógica)
   eliminar(a: Autor) {
     this.confirmar('¿Seguro de Eliminar el Autor?', () => {
       this.showConfirmDialog = false;
       if (a.coda) {
         this.autorService.eliminar(a.coda).subscribe({
-          next: () => this.cargarAutores(),
+          next: (res) => {
+            this.cargarAutores();
+            this.mostrarExito(res?.message || 'Autor dado de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja autor')
         });
       }
     });
   }
 
-  // B-9.4 Habilitar
+  // Habilitar
   habilitar(a: Autor) {
     this.confirmar('¿Seguro de Habilitar el Autor?', () => {
       this.showConfirmDialog = false;
       if (a.coda) {
         this.autorService.habilitar(a.coda).subscribe({
-          next: () => this.cargarAutores(),
+          next: (res) => {
+            this.cargarAutores();
+            this.mostrarExito(res?.message || 'Autor habilitado satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar autor')
         });
       }

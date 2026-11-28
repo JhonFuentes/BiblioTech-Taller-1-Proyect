@@ -36,10 +36,10 @@ public class PrestamoController {
 
     @GetMapping
     public ResponseEntity<List<PrestamoDTO>> listar(
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaInicio,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
-            @RequestParam(required = false) String filtroEstudiante,
-            @RequestParam(required = false) Integer estado) {
+            @RequestParam(value = "fechaInicio", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaInicio,
+            @RequestParam(value = "fechaFin", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+            @RequestParam(value = "filtroEstudiante", required = false) String filtroEstudiante,
+            @RequestParam(value = "estado", required = false) Integer estado) {
 
         String f = (filtroEstudiante != null && !filtroEstudiante.trim().isEmpty()) ? filtroEstudiante.trim() : null;
         Integer est = (estado != null && estado != -1) ? estado : null;
@@ -51,12 +51,12 @@ public class PrestamoController {
 
     @GetMapping("/page")
     public ResponseEntity<Page<PrestamoDTO>> listarPaginado(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "15") int size,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaInicio,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
-            @RequestParam(required = false) String filtroEstudiante,
-            @RequestParam(required = false) Integer estado) {
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "15") int size,
+            @RequestParam(value = "fechaInicio", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaInicio,
+            @RequestParam(value = "fechaFin", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+            @RequestParam(value = "filtroEstudiante", required = false) String filtroEstudiante,
+            @RequestParam(value = "estado", required = false) Integer estado) {
 
         Pageable pageable = PageRequest.of(page, size);
         String f = (filtroEstudiante != null && !filtroEstudiante.trim().isEmpty()) ? filtroEstudiante.trim() : null;
@@ -68,15 +68,15 @@ public class PrestamoController {
     }
 
     @GetMapping("/{codp}")
-    public ResponseEntity<PrestamoDTO> obtenerPorId(@PathVariable Integer codp) {
+    public ResponseEntity<PrestamoDTO> obtenerPorId(@PathVariable("codp") Integer codp) {
         return mprestamoRepository.findById(codp)
                 .map(m -> ResponseEntity.ok(this.mapToDTO(m)))
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 8.1 Módulo Aplicación Móvil: Listar préstamos de un usuario con detalle de libros
+    // Módulo Aplicación Móvil: Listar únicamente los préstamos otorgados al lector/estudiante (por su CI)
     @GetMapping("/usuario/{login}")
-    public ResponseEntity<List<PrestamoDTO>> listarPorUsuario(@PathVariable String login) {
+    public ResponseEntity<List<PrestamoDTO>> listarPorUsuario(@PathVariable("login") String login) {
         Optional<Usuario> uOpt = usuarioRepository.findByLogin(login);
         Integer ciUsuario = null;
         if (uOpt.isPresent() && uOpt.get().getPersona() != null) {
@@ -84,10 +84,18 @@ public class PrestamoController {
             if (dOpt.isPresent()) {
                 ciUsuario = dOpt.get().getCi();
             }
+        } else if (login != null && login.trim().matches("\\d+")) {
+            ciUsuario = Integer.valueOf(login.trim());
         }
+
+        if (ciUsuario == null) {
+            return ResponseEntity.ok(Collections.emptyList());
+        }
+
         final Integer targetCi = ciUsuario;
         List<PrestamoDTO> dtos = mprestamoRepository.findAll().stream()
-                .filter(m -> (targetCi != null && targetCi.equals(m.getCi())) || login.equalsIgnoreCase(m.getLogin()))
+                .filter(m -> m.getEstado() != null && m.getEstado() == 1 && targetCi.equals(m.getCi()))
+                .sorted(Comparator.comparing(Mprestamo::getCodp).reversed())
                 .map(this::mapToDTO)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(dtos);
@@ -200,7 +208,7 @@ public class PrestamoController {
 
     @DeleteMapping("/{codp}")
     @Transactional
-    public ResponseEntity<?> eliminar(@PathVariable Integer codp) {
+    public ResponseEntity<?> eliminar(@PathVariable("codp") Integer codp) {
         Optional<Mprestamo> opt = mprestamoRepository.findById(codp);
         if (opt.isEmpty()) return ResponseEntity.notFound().build();
 
@@ -221,6 +229,6 @@ public class PrestamoController {
             }
         }
 
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Préstamo dado de baja satisfactoriamente"));
     }
 }

@@ -31,9 +31,8 @@ export class Layout implements OnInit {
   sidebarOpen: boolean = false;
   showLoginModal: boolean = false;
   showFotoModal: boolean = false;
-  saludos: string = '';
 
-  // Roles & Menús dinámicos (B-1, B-2)
+  // Roles & Menús 
   roles: Rol[] = [];
   selectedRolId: number | null = null;
   menus: MenuModel[] = [];
@@ -51,15 +50,10 @@ export class Layout implements OnInit {
       } else {
         this.generarFechaLocal();
       }
-      if (this.usuario && this.usuario.saludos) {
-        this.saludos = this.usuario.saludos;
-      } else {
-        this.saludos = '';
-      }
       this.cargarRolesYMenus();
     });
 
-    // Actualizar roles y menús en tiempo real sin recargar la página cuando cambian asignaciones (ROLUSU, ROLME, MEPRO) o catálogos
+    // Actualizar roles y menús 
     this.menuService.menuChanges$.subscribe(() => {
       this.cargarRolesYMenus();
     });
@@ -77,7 +71,7 @@ export class Layout implements OnInit {
   }
 
   cargarRolesYMenus() {
-    // B-2: Las cajas de opciones de menús se visualizan una vez que el usuario ingrese al sistema
+    
     if (this.usuario && this.usuario.username) {
       this.menuService.getRolesUsuario(this.usuario.username).subscribe({
         next: (roles) => {
@@ -119,7 +113,6 @@ export class Layout implements OnInit {
     const rolActual = this.roles.find(r => r.codr === codr) || null;
     this.menuService.getMenusPorRol(codr).subscribe({
       next: (menus) => {
-        // Filtrar cualquier proceso residual de catálogo digital eliminado
         const menusLimpios = (menus || []).map(m => ({
           ...m,
           procesos: (m.procesos || []).filter(p => !this.menuService.normalizarRuta(p.enlace).includes('catalogo-digital'))
@@ -194,6 +187,9 @@ export class Layout implements OnInit {
 
   toggleUserMenu() {
     this.showMenu = !this.showMenu;
+    if (this.showMenu) {
+      this.sidebarOpen = false;
+    }
   }
 
   toggleGroup(groupIndex: number) {
@@ -202,6 +198,9 @@ export class Layout implements OnInit {
 
   toggleSidebar() {
     this.sidebarOpen = !this.sidebarOpen;
+    if (this.sidebarOpen) {
+      this.showMenu = false;
+    }
   }
 
   getFotoUrl(): string {
@@ -214,6 +213,7 @@ export class Layout implements OnInit {
   openLogin() {
     this.showLoginModal = true;
     this.showMenu = false;
+    this.sidebarOpen = false;
   }
 
   openModificarFoto() {

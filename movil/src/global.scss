@@ -27,9 +27,36 @@
 .glass-card {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 18px;
   box-shadow: 0 4px 16px rgba(42, 47, 99, 0.08);
   border: 1px solid rgba(167, 224, 219, 0.55);
+}
+
+/* Fondo de modal claro tipo blur (sin sombra oscura pesada) */
+.modal-blur-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(241, 245, 249, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-blur-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(42, 47, 99, 0.14);
+  border: 1px solid rgba(167, 224, 219, 0.75);
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .badge-pill {
@@ -79,11 +106,18 @@ body.dark-theme ion-tab-bar {
   --color-selected: #5FB0C9;
 }
 
-body.dark-theme .glass-card {
+body.dark-theme .glass-card,
+body.dark-theme .modal-blur-card {
   background: rgba(30, 41, 59, 0.96) !important;
   border-color: #334155 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
   color: #f1f5f9 !important;
+}
+
+body.dark-theme .modal-blur-overlay {
+  background: rgba(15, 23, 42, 0.42) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 body.dark-theme .card-title {

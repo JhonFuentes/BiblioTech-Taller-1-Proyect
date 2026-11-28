@@ -20,18 +20,18 @@ export class GestionDevoluciones implements OnInit {
 
   activeTab: 'registrar' | 'historial' = 'registrar';
 
-  // Tab 1: Registrar Devolución (B-13)
+  // Tab 1: Registrar Devolución
   prestamosPendientes: Prestamo[] = [];
   prestamosFiltrados: Prestamo[] = [];
   fechaInicioReg = '';
   fechaFinReg = '';
   filtroEstudianteReg = '';
   filtroCodinvReg: number | null = null;
-  filtroEstadoDetalleReg: number = 1; // [4] 1 = Prestados, 0 = Devueltos
+  filtroEstadoDetalleReg: number = 1; // 1 = Prestados, 0 = Devueltos
   prestamoSeleccionado: Prestamo | null = null;
   ejemplaresADevolver: { [codinv: number]: boolean } = {};
 
-  // Tab 2: Historial y Anulación (B-14)
+  // Tab 2: Historial y Anulación
   devoluciones: Devolucion[] = [];
   devolucionesFiltradas: Devolucion[] = [];
   fechaInicioHist = '';
@@ -100,7 +100,7 @@ export class GestionDevoluciones implements OnInit {
   }
 
   // ==========================
-  // B-13: Registrar Devolución
+  // Registrar Devolución
   // ==========================
   cargarPrestamosPendientes() {
     this.devolucionService.listarPrestamosPendientes(
@@ -214,7 +214,7 @@ export class GestionDevoluciones implements OnInit {
   }
 
   // ============================================
-  // B-14: Historial y Anulación de Devoluciones
+  // Historial y Anulación de Devoluciones
   // ============================================
   cargarHistorialDevoluciones() {
     this.devolucionService.listarPaginado(0, 100).subscribe({
@@ -281,8 +281,8 @@ export class GestionDevoluciones implements OnInit {
       this.showConfirmDialog = false;
       if (d.codd) {
         this.devolucionService.anularDevolucion(d.codd).subscribe({
-          next: () => {
-            this.mostrarAviso('Devolución anulada. Ejemplares restaurados a pendientes.');
+          next: (res) => {
+            this.mostrarExito(res?.message || 'Devolución dada de baja satisfactoriamente');
             this.cargarHistorialDevoluciones();
             this.cargarPrestamosPendientes();
           },
@@ -290,6 +290,14 @@ export class GestionDevoluciones implements OnInit {
         });
       }
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

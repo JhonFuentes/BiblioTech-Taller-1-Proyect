@@ -59,7 +59,7 @@ export class GestionTextos implements OnInit {
   showVerModal = false;
   textoAver: Texto | null = null;
 
-  // Diálogo B-5
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
@@ -353,7 +353,10 @@ export class GestionTextos implements OnInit {
       this.showConfirmDialog = false;
       if (t.codt) {
         this.textoService.eliminar(t.codt).subscribe({
-          next: () => this.cargarTextos(),
+          next: (res) => {
+            this.cargarTextos();
+            this.mostrarExito(res?.message || 'Texto dado de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja el texto')
         });
       }
@@ -365,11 +368,22 @@ export class GestionTextos implements OnInit {
       this.showConfirmDialog = false;
       if (t.codt) {
         this.textoService.habilitar(t.codt).subscribe({
-          next: () => this.cargarTextos(),
+          next: (res) => {
+            this.cargarTextos();
+            this.mostrarExito(res?.message || 'Texto habilitado satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar el texto')
         });
       }
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

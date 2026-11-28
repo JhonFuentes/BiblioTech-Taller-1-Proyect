@@ -27,7 +27,9 @@ import {
   openOutline,
   cameraOutline,
   moonOutline,
-  sunnyOutline
+  sunnyOutline,
+  settingsOutline,
+  wifiOutline
 } from 'ionicons/icons';
 import { ThemeService } from './services/theme.service';
 
@@ -69,7 +71,9 @@ export class AppComponent {
       'open-outline': openOutline,
       'camera-outline': cameraOutline,
       'moon-outline': moonOutline,
-      'sunny-outline': sunnyOutline
+      'sunny-outline': sunnyOutline,
+      'settings-outline': settingsOutline,
+      'wifi-outline': wifiOutline
     });
   }
 }

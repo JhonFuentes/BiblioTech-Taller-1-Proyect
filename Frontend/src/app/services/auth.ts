@@ -11,7 +11,6 @@ export interface AuthResponse {
   foto?: string;
   token?: string;
   username?: string;
-  saludos?: string;
 }
 
 @Injectable({

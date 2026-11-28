@@ -71,6 +71,14 @@ export class GestionUsuarios implements OnInit {
     }
   }
 
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
+  }
+
   mostrarAviso(mensaje: string) {
     this.dialogTipo = 'aviso';
     this.dialogSoloAceptar = true;
@@ -238,10 +246,6 @@ export class GestionUsuarios implements OnInit {
     }
 
     const telefonosValidos = (this.currentPersona.telefonos || []).filter(t => t && String(t).trim() !== '');
-    if (telefonosValidos.length === 0) {
-      this.mostrarAviso('Debe registrar por lo menos un número de teléfono');
-      return;
-    }
     this.currentPersona.telefonos = telefonosValidos;
 
     // Verificar duplicado de CI en frontend
@@ -280,7 +284,10 @@ export class GestionUsuarios implements OnInit {
   eliminar(p: Persona) {
     this.confirmar('¿Seguro de Eliminar Datos de la Persona?', () => {
       this.personaService.eliminar(p.codper!).subscribe({
-        next: () => this.cargarPersonas(),
+        next: (res) => {
+          this.cargarPersonas();
+          this.mostrarExito(res?.message || 'Usuario dado de baja satisfactoriamente');
+        },
         error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja persona')
       });
     });
@@ -289,7 +296,10 @@ export class GestionUsuarios implements OnInit {
   habilitar(p: Persona) {
     this.confirmar('¿Seguro de Habilitar a la Persona?', () => {
       this.personaService.activar(p.codper!).subscribe({
-        next: () => this.cargarPersonas(),
+        next: (res) => {
+          this.cargarPersonas();
+          this.mostrarExito(res?.message || 'Usuario habilitado satisfactoriamente');
+        },
         error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar persona')
       });
     });

@@ -98,7 +98,7 @@ public class RolController {
         Rol actual = opt.get();
         actual.setEstado(0);
         rolRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Rol dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -108,6 +108,6 @@ public class RolController {
         Rol actual = opt.get();
         actual.setEstado(1);
         rolRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Rol habilitado satisfactoriamente"));
     }
 }

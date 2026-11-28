@@ -42,13 +42,13 @@ export class GestionTipos implements OnInit {
     this.menuAccionesAbierto = null;
   }
 
-  // Modals state
+  // Modales
   showFormModal = false;
   editMode = false;
   currentTipo: Tipo = { nombre: '', sw: 0 };
   conDocumentoCheckbox = false;
 
-  // Confirm dialog (B-5)
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
@@ -66,12 +66,20 @@ export class GestionTipos implements OnInit {
       if (width < 640) {
         this.itemsPorPagina = 5; // Móvil: 5 filas
       } else {
-        this.itemsPorPagina = 10; // B-8 PDF: 10 filas
+        this.itemsPorPagina = 10; // Tablet y Escritorio: 10 filas
       }
       if (this.paginaActual > this.totalPaginas) {
         this.paginaActual = Math.max(1, this.totalPaginas);
       }
     }
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {
@@ -141,7 +149,7 @@ export class GestionTipos implements OnInit {
     return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
   }
 
-  // B-8.1 Adicionar
+  // Adicionar
   abrirAdicionar() {
     this.editMode = false;
     this.currentTipo = { nombre: '', sw: 0 };
@@ -149,7 +157,7 @@ export class GestionTipos implements OnInit {
     this.showFormModal = true;
   }
 
-  // B-8.2 Modificar
+  // Modificar
   abrirModificar(t: Tipo) {
     this.editMode = true;
     this.currentTipo = { ...t };
@@ -216,26 +224,32 @@ export class GestionTipos implements OnInit {
     }
   }
 
-  // B-8 Eliminar (Baja lógica)
+  // Eliminar (Baja lógica)
   eliminar(t: Tipo) {
     this.confirmar('¿Seguro de Eliminar el Tipo?', () => {
       this.showConfirmDialog = false;
       if (t.codtipo) {
         this.tipoService.eliminar(t.codtipo).subscribe({
-          next: () => this.cargarTipos(),
+          next: (res) => {
+            this.cargarTipos();
+            this.mostrarExito(res?.message || 'Tipo dado de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja tipo')
         });
       }
     });
   }
 
-  // B-8 Habilitar
+  // Habilitar
   habilitar(t: Tipo) {
     this.confirmar('¿Seguro de Habilitar el Tipo?', () => {
       this.showConfirmDialog = false;
       if (t.codtipo) {
         this.tipoService.habilitar(t.codtipo).subscribe({
-          next: () => this.cargarTipos(),
+          next: (res) => {
+            this.cargarTipos();
+            this.mostrarExito(res?.message || 'Tipo habilitado satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar tipo')
         });
       }

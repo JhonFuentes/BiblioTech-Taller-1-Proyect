@@ -37,16 +37,16 @@ export class GestionPrestamos implements OnInit {
   // Préstamo seleccionado para tabla inferior DETALLE DE PRESTAMO
   selectedPrestamo: Prestamo | null = null;
 
-  // Modal Comprobante de Préstamo (V)
+  // Modal Comprobante de Préstamo
   showVerModal = false;
   prestamoAver: Prestamo | null = null;
 
-  // Modal Nuevo Préstamo (B-12.1)
+  // Modal Nuevo Préstamo
   showFormModal = false;
   currentPrestamo: Prestamo = this.getEmptyPrestamo();
   filasEjemplares: number[] = [0]; // Codigos de inventario seleccionados por fila
 
-  // Diálogo B-5
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
@@ -244,14 +244,23 @@ export class GestionPrestamos implements OnInit {
       this.showConfirmDialog = false;
       if (p.codp) {
         this.prestamoService.eliminar(p.codp).subscribe({
-          next: () => {
+          next: (res) => {
             this.cargarPrestamos();
             this.cargarCatalogos();
+            this.mostrarExito(res?.message || 'Préstamo dado de baja satisfactoriamente');
           },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al eliminar el préstamo')
         });
       }
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

@@ -170,7 +170,10 @@ export class GestionMenus implements OnInit {
     this.confirmar('¿Seguro de Eliminar el Menú?', () => {
       this.showConfirmDialog = false;
       this.menuService.eliminarMenu(m.codm).subscribe({
-        next: () => this.cargarMenus(),
+        next: (res) => {
+          this.cargarMenus();
+          this.mostrarExito(res?.message || 'Menú dado de baja satisfactoriamente');
+        },
         error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja el menú')
       });
     });
@@ -180,10 +183,21 @@ export class GestionMenus implements OnInit {
     this.confirmar('¿Seguro de Habilitar el Menú?', () => {
       this.showConfirmDialog = false;
       this.menuService.activarMenu(m.codm).subscribe({
-        next: () => this.cargarMenus(),
+        next: (res) => {
+          this.cargarMenus();
+          this.mostrarExito(res?.message || 'Menú habilitado satisfactoriamente');
+        },
         error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar el menú')
       });
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

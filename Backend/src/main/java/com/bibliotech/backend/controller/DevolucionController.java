@@ -228,6 +228,6 @@ public class DevolucionController {
             });
         }
 
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Devolución dada de baja satisfactoriamente"));
     }
 }

@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700">
-  <!-- Cabecera y Buscador de Ejemplares Digitales (B-20) -->
+  <!-- Cabecera y Buscador de Ejemplares Digitales -->
   <div class="bg-white/80 backdrop-blur-md rounded-2xl p-5 shadow-sm border border-white/50 mb-5">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
       <div class="flex items-center gap-3">
@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <!-- Formulario B-20: Buscar Ejemplares por Título, Autor, Areas, Editoriales, Tipos -->
+    <!-- Formulario: Buscar Ejemplares por Título, Autor, Áreas, Editoriales, Tipos -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
       <div class="lg:col-span-3">
         <label class="block text-xs font-bold text-slate-600 mb-1">Título:</label>
@@ -149,7 +149,7 @@
       </table>
     </div>
 
-    <!-- Paginador B-20 (<< 1 2 3 4 5 >>) -->
+    <!-- Paginador -->
     <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-5 py-3 border-t border-slate-100 bg-white/60 text-xs text-[#2A2F63]">
       <div>Mostrando <strong>{{ resultadosPaginados.length }}</strong> de <strong>{{ totalEncontrados }}</strong> ejemplares encontrados</div>
       <div class="flex items-center gap-1.5 flex-wrap justify-center">
@@ -167,7 +167,7 @@
     </div>
   </div>
 
-  <!-- Modal Visualizador de Ejemplar Digital (B-20.1) -->
+  <!-- Modal Visualizador de Ejemplar Digital -->
   <div *ngIf="showViewerModal && textoVisualizando"
     class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-3 md:p-6">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">

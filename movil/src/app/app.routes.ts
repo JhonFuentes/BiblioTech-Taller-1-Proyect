@@ -1,4 +1,15 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
+import { AuthService } from './services/auth.service';
+
+export const lectorAuthGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (auth.currentUser && auth.currentUser.username) {
+    return true;
+  }
+  return router.createUrlTree(['/login']);
+};
 
 export const routes: Routes = [
   {
@@ -12,6 +23,7 @@ export const routes: Routes = [
   },
   {
     path: 'tabs',
+    canActivate: [lectorAuthGuard],
     loadComponent: () => import('./pages/tabs/tabs.page').then(m => m.TabsPage),
     children: [
       {
@@ -32,6 +44,9 @@ export const routes: Routes = [
         pathMatch: 'full'
       }
     ]
+  },
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 ];
-

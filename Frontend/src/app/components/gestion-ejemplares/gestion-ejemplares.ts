@@ -23,7 +23,7 @@ export class GestionEjemplares implements OnInit {
   private editorialService = inject(EditorialService);
   private tipoService = inject(TipoService);
 
-  // Catálogos para filtros de Textos (Maestro superior B-11)
+  // Catálogos para filtros de Textos
   areas: Area[] = [];
   editoriales: Editorial[] = [];
   tiposDisponibles: Tipo[] = [];
@@ -34,30 +34,30 @@ export class GestionEjemplares implements OnInit {
   filtroEditorial: number | null = null;
   filtroArea: number | null = null;
   filtroTipo: number | null = null;
-  filtroEstadoTexto = 'Activos'; // Activos, Bajas, Todos
+  filtroEstadoTexto = 'Todos'; // Activos, Bajas, Todos
   paginaTextoActual = 1;
   itemsTextoPorPagina = 5;
 
   selectedCodt: number | null = null;
   selectedTexto: Texto | null = null;
 
-  // Detalle de Ejemplares (Inferior B-11)
+  // Detalle de Ejemplares
   ejemplares: Ejemplar[] = [];
   ejemplaresFiltrados: Ejemplar[] = [];
-  filtroEstado = 'Activos'; // [1] Activos, Bajas
+  filtroEstado = 'Todos'; // Activos, Bajas, Todos
 
   paginaActual = 1;
-  itemsPorPagina = 10; // [2] 10 elementos por página
+  itemsPorPagina = 10; // 10 elementos por página
   menuAccionesAbierto: number | string | null = null;
 
-  // Modales B-11.1 y B-11.2
+  // Modales
   showFormModal = false;
   editMode = false;
   datoAnteriorCodinv: number | null = null;
   nuevoCodinv: number | null = null;
   currentEjemplar: Ejemplar = { codt: 0, disponible: 1, estado: 1 };
 
-  // Diálogo B-5
+  // Diálogo de confirmación
   showConfirmDialog = false;
   dialogTipo: 'confirm' | 'aviso' | 'error' | 'success' = 'confirm';
   dialogSoloAceptar = false;
@@ -285,7 +285,10 @@ export class GestionEjemplares implements OnInit {
       this.showConfirmDialog = false;
       if (e.codinv) {
         this.ejemplarService.eliminar(e.codinv).subscribe({
-          next: () => this.cargarEjemplares(),
+          next: (res) => {
+            this.cargarEjemplares();
+            this.mostrarExito(res?.message || 'Ejemplar dado de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja el ejemplar')
         });
       }
@@ -297,11 +300,22 @@ export class GestionEjemplares implements OnInit {
       this.showConfirmDialog = false;
       if (e.codinv) {
         this.ejemplarService.habilitar(e.codinv).subscribe({
-          next: () => this.cargarEjemplares(),
+          next: (res) => {
+            this.cargarEjemplares();
+            this.mostrarExito(res?.message || 'Ejemplar habilitado satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar el ejemplar')
         });
       }
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

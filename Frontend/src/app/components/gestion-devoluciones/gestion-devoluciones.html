@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700">
-  <!-- Cabecera con Pestañas (B-13 & B-14) -->
+  <!-- Cabecera con Pestañas -->
   <div class="bg-white/70 backdrop-blur-md rounded-2xl p-4 md:p-5 shadow-sm border border-white/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-[#E3F6F5] flex items-center justify-center text-[#3E6D9C] shadow-sm">
@@ -26,23 +26,23 @@
     </div>
   </div>
 
-  <!-- VISTA 1: GESTIÓN DEVOLUCIONES (B-13) -->
+  <!-- VISTA 1: GESTIÓN DEVOLUCIONES -->
   <div *ngIf="activeTab === 'registrar'" class="space-y-4">
-    <!-- Filtros B-13 ([1] Fecha Inicio, [2] Fecha Fin, [3] Estudiante, [5] Nro. Préstamo/Inventario, [4] Devueltos / Prestados) -->
+    <!-- Filtros (Fecha Inicio, Fecha Fin, Estudiante, Nro. Préstamo/Inventario, Devueltos / Prestados) -->
     <div class="bg-white/70 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-white/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end text-xs">
-      <!-- [1] Fecha Inicio -->
+      <!-- Fecha Inicio -->
       <div>
         <label class="block font-bold text-slate-600 mb-1">Fecha Inicio:</label>
         <input type="date" [(ngModel)]="fechaInicioReg" (change)="aplicarFiltrosReg()"
           class="bg-white border border-slate-300 rounded-lg py-2 px-2.5 text-xs w-full focus:outline-none">
       </div>
-      <!-- [2] Fecha Fin -->
+      <!-- Fecha Fin -->
       <div>
         <label class="block font-bold text-slate-600 mb-1">Fecha Fin:</label>
         <input type="date" [(ngModel)]="fechaFinReg" (change)="aplicarFiltrosReg()"
           class="bg-white border border-slate-300 rounded-lg py-2 px-2.5 text-xs w-full focus:outline-none">
       </div>
-      <!-- [3] Estudiante -->
+      <!-- Estudiante -->
       <div class="lg:col-span-2">
         <label class="block font-bold text-slate-600 mb-1">Estudiante:</label>
         <div class="relative">
@@ -52,14 +52,14 @@
             placeholder="Nombre y apellido o CI...">
         </div>
       </div>
-      <!-- [5] Nro. Préstamo / Nro. Inventario -->
+      <!-- Nro. Préstamo / Nro. Inventario -->
       <div>
         <label class="block font-bold text-slate-600 mb-1">Nro.Préstamo / Inv.:</label>
         <input type="number" [(ngModel)]="filtroCodinvReg" (keyup.enter)="aplicarFiltrosReg()" (input)="aplicarFiltrosReg()"
           class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs w-full focus:outline-none"
           placeholder="Nro.">
       </div>
-      <!-- [4] Radio buttons Devueltos / Prestados -->
+      <!-- Radio buttons Devueltos / Prestados -->
       <div class="flex items-center justify-around gap-2 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-700">
         <label class="flex items-center gap-1 cursor-pointer font-semibold">
           <input type="radio" name="fEstDetReg" [value]="0" [(ngModel)]="filtroEstadoDetalleReg" (change)="cambiarEstadoDetalleReg()"> Devueltos
@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <!-- Tabla Superior de Préstamos (B-13: #, CodPres., Fecha, Estudiante, F. Inicio, F. Fin, Tipo Pres., Estado) -->
+    <!-- Tabla Superior de Préstamos (#, CodPres., Fecha, Estudiante, F. Inicio, F. Fin, Tipo Pres., Estado) -->
     <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 overflow-hidden">
       <div class="overflow-x-auto w-full">
         <table class="w-full border-collapse min-w-[700px]">
@@ -126,7 +126,7 @@
         </table>
       </div>
 
-      <!-- Paginador B-13 -->
+      <!-- Paginador -->
       <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-3 border-t border-slate-100 bg-white/50 text-xs text-[#2A2F63]">
         <div>Mostrando <strong>{{ pendientesPaginados.length }}</strong> de <strong>{{ prestamosFiltrados.length }}</strong> préstamos</div>
         <div class="flex items-center gap-1.5 flex-wrap justify-center">
@@ -144,7 +144,7 @@
       </div>
     </div>
 
-    <!-- Sección Inferior B-13: DETALLE DE PRESTAMO: (Cod.Inv., Titulo Ejemplar, Estado CheckBox + Guardar Devolución) -->
+    <!-- Sección Inferior: DETALLE DE PRÉSTAMO (Cod.Inv., Título Ejemplar, Estado CheckBox + Guardar Devolución) -->
     <div class="bg-white/80 backdrop-blur-md rounded-2xl p-5 shadow-sm border border-white/50">
       <div class="text-center font-extrabold text-[#2A2F63] tracking-widest text-sm mb-3">
         DETALLE DE PRÉSTAMO: <span *ngIf="prestamoSeleccionado" class="text-[#3E6D9C]">#{{ prestamoSeleccionado.codp }} — {{ prestamoSeleccionado.estudianteNombre }}</span>
@@ -189,23 +189,23 @@
     </div>
   </div>
 
-  <!-- VISTA 2: ANULACIÓN DE DEVOLUCIONES (B-14) -->
+  <!-- VISTA 2: ANULACIÓN DE DEVOLUCIONES -->
   <div *ngIf="activeTab === 'historial'" class="space-y-4">
-    <!-- Filtros B-14 ([1] Fecha Inicio, [2] Fecha Fin, [3] Estudiante, [4] Activos / Bajas / Todos) -->
+    <!-- Filtros (Fecha Inicio, Fecha Fin, Estudiante, Activos / Bajas / Todos) -->
     <div class="bg-white/70 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-white/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs">
-      <!-- [1] Fecha Inicio -->
+      <!-- Fecha Inicio -->
       <div>
         <label class="block font-bold text-slate-600 mb-1">Fecha Inicio:</label>
         <input type="date" [(ngModel)]="fechaInicioHist" (change)="aplicarFiltrosHist()"
           class="bg-white border border-slate-300 rounded-lg py-2 px-2.5 text-xs w-full focus:outline-none">
       </div>
-      <!-- [2] Fecha Fin -->
+      <!-- Fecha Fin -->
       <div>
         <label class="block font-bold text-slate-600 mb-1">Fecha Fin:</label>
         <input type="date" [(ngModel)]="fechaFinHist" (change)="aplicarFiltrosHist()"
           class="bg-white border border-slate-300 rounded-lg py-2 px-2.5 text-xs w-full focus:outline-none">
       </div>
-      <!-- [3] Estudiante -->
+      <!-- Estudiante -->
       <div class="lg:col-span-2">
         <label class="block font-bold text-slate-600 mb-1">Estudiante:</label>
         <div class="relative">
@@ -216,7 +216,7 @@
         </div>
       </div>
 
-      <!-- [4] Filtro Estado: Activos / Bajas / Todos -->
+      <!-- Filtro Estado: Activos / Bajas / Todos -->
       <div class="flex items-center justify-around gap-2 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-700">
         <label class="flex items-center gap-1 cursor-pointer font-semibold">
           <input type="radio" name="festDev" value="Activos" [(ngModel)]="filtroEstadoHist" (change)="aplicarFiltrosHist()"> Activos
@@ -316,7 +316,7 @@
         </table>
       </div>
 
-      <!-- Paginador B-14 -->
+      <!-- Paginador -->
       <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-3 border-t border-slate-100 bg-white/50 text-xs text-[#2A2F63]">
         <div>Mostrando <strong>{{ devolucionesPaginadas.length }}</strong> de <strong>{{ devolucionesFiltradas.length }}</strong> devoluciones</div>
         <div class="flex items-center gap-1.5 flex-wrap justify-center">
@@ -334,7 +334,7 @@
       </div>
     </div>
 
-    <!-- Sección Inferior B-14: DETALLE DE DEVOLUCIONES: -->
+    <!-- Sección Inferior: DETALLE DE DEVOLUCIONES -->
     <div class="bg-white/80 backdrop-blur-md rounded-2xl p-5 shadow-sm border border-white/50">
       <div class="text-center font-extrabold text-[#2A2F63] tracking-widest text-sm mb-3">
         DETALLE DE DEVOLUCIONES: <span *ngIf="devolucionSeleccionada" class="text-[#3E6D9C]">#{{ devolucionSeleccionada.codd }} — {{ devolucionSeleccionada.estudianteNombre }}</span>

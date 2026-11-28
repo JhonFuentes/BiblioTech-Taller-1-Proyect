@@ -133,7 +133,7 @@ public class AutorController {
         Autor actual = opt.get();
         actual.setEstado(0);
         autorRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Autor dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -145,6 +145,6 @@ public class AutorController {
         Autor actual = opt.get();
         actual.setEstado(1);
         autorRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Autor habilitado satisfactoriamente"));
     }
 }

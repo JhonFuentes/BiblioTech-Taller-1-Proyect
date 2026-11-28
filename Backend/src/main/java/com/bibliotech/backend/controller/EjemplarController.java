@@ -136,7 +136,7 @@ public class EjemplarController {
 
         Ejemplar e = opt.get();
 
-        // B-11.2: Permitir modificar el Nro. de Inventario (codinv) validando si está repetido
+        // Permitir modificar el Nro. de Inventario (codinv) validando si está repetido
         if (dto.getCodinv() != null && !dto.getCodinv().equals(id)) {
             if (ejemplarRepository.existsById(dto.getCodinv())) {
                 return ResponseEntity.badRequest().body(Map.of("message", "El número de inventario " + dto.getCodinv() + " ya está registrado"));
@@ -174,7 +174,7 @@ public class EjemplarController {
         e.setEstado(0); // Baja lógica
         e.setPer_anula(getUsuarioActual());
         ejemplarRepository.save(e);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Ejemplar dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -186,6 +186,6 @@ public class EjemplarController {
         e.setEstado(1); // Reactivar
         e.setPer_anula(null);
         ejemplarRepository.save(e);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Ejemplar habilitado satisfactoriamente"));
     }
 }

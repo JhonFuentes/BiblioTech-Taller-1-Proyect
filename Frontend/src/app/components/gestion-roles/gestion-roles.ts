@@ -173,7 +173,10 @@ export class GestionRoles implements OnInit {
       this.showConfirmDialog = false;
       if (r.codr) {
         this.rolService.eliminar(r.codr).subscribe({
-          next: () => this.cargarRoles(),
+          next: (res) => {
+            this.cargarRoles();
+            this.mostrarExito(res?.message || 'Rol dado de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja el rol')
         });
       }
@@ -185,11 +188,22 @@ export class GestionRoles implements OnInit {
       this.showConfirmDialog = false;
       if (r.codr) {
         this.rolService.habilitar(r.codr).subscribe({
-          next: () => this.cargarRoles(),
+          next: (res) => {
+            this.cargarRoles();
+            this.mostrarExito(res?.message || 'Rol habilitado satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar el rol')
         });
       }
     });
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {

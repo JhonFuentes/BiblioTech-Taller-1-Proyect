@@ -113,7 +113,7 @@ public class TipoController {
         Tipo actual = opt.get();
         actual.setEstado(0);
         tipoRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Tipo dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -125,6 +125,6 @@ public class TipoController {
         Tipo actual = opt.get();
         actual.setEstado(1);
         tipoRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Tipo habilitado satisfactoriamente"));
     }
 }

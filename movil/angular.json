@@ -19,6 +19,7 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
+              "src/favicon.ico",
               {
                 "glob": "**/*",
                 "input": "src/assets",
@@ -61,5 +62,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e15cda06-9071-4415-b866-ca58e315e08b"
   }
 }

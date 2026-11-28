@@ -21,7 +21,7 @@ export interface ModuloCard {
   template: `
     <div class="p-6 md:p-8 max-w-7xl mx-auto font-sans text-slate-700">
       <!-- Banner de Bienvenida -->
-      <div class="bg-gradient-to-r from-[#2A2F63] via-[#3E6D9C] to-[#5FB0C9] rounded-3xl p-8 md:p-10 text-white shadow-xl relative overflow-hidden mb-8">
+      <div class="bg-gradient-to-r from-[#2A2F63] via-[#3E6D9C] to-[#5FB0C9] rounded-3xl p-8 md:p-10 text-white shadow-xl relative z-0 isolate overflow-hidden mb-8">
         <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
         <div class="relative z-10 max-w-3xl">
           <div *ngIf="rolActivo" class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
@@ -32,7 +32,7 @@ export interface ModuloCard {
             Bienvenido, {{ usuario?.user || 'Invitado' }}
           </h1>
           <p class="text-white/80 text-sm md:text-base leading-relaxed mb-6">
-            Plataforma integral de gestión bibliotecaria: administración de usuarios y roles (RBAC), catálogo bibliográfico, inventario de ejemplares físicos, préstamos y devoluciones.
+            Plataforma integral de gestión bibliotecaria: administración de usuarios y roles, catálogo bibliográfico, inventario de ejemplares físicos, préstamos y devoluciones.
           </p>
           <div class="flex flex-wrap gap-3" *ngIf="usuario">
             <a *ngIf="puedeAcceder('/gestion-prestamos')" routerLink="/gestion-prestamos" 

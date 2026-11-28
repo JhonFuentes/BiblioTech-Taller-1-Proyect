@@ -125,7 +125,7 @@ public class MenuController {
         return ResponseEntity.ok(result);
     }
 
-    // Endpoints CRUD para B-16 Gestión Menús
+    // Endpoints CRUD para Gestión de Menús
     @GetMapping("/crud")
     public ResponseEntity<List<Menu>> listarCrud(
             @RequestParam(required = false) String filtroNombre,
@@ -196,7 +196,7 @@ public class MenuController {
         Menu actual = opt.get();
         actual.setEstado(0);
         menuRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Menú dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/crud/{id}/activar")
@@ -206,6 +206,6 @@ public class MenuController {
         Menu actual = opt.get();
         actual.setEstado(1);
         menuRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Menú habilitado satisfactoriamente"));
     }
 }

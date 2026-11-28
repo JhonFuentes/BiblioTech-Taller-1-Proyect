@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700">
-  <!-- Cabecera y Filtros (B-8) -->
+  <!-- Cabecera y Filtros -->
   <div
     class="bg-white/70 backdrop-blur-md rounded-2xl p-4 md:p-5 shadow-sm border border-white/50 flex flex-col gap-4 mb-4">
     <div class="flex items-center gap-3">
@@ -13,7 +13,7 @@
     </div>
 
     <div class="flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center w-full justify-between pt-3 border-t border-slate-200/60">
-      <!-- Filtro [1] Nombre del Tipo con Enter -->
+      <!-- Filtro Nombre del Tipo -->
       <div class="relative w-full sm:w-auto sm:flex-1 sm:min-w-[240px]">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none flex items-center justify-center"><lucide-icon name="search" class="w-4 h-4"></lucide-icon></span>
         <input type="text"
@@ -21,7 +21,7 @@
           [(ngModel)]="filtroNombre" (keyup.enter)="aplicarFiltros()" (input)="aplicarFiltros()" placeholder="Filtrar por Nombre del Tipo...">
       </div>
 
-      <!-- Filtro [2] Estado (Activos, Bajas, Todos) -->
+      <!-- Filtro Estado (Activos, Bajas, Todos) -->
       <div class="flex items-center justify-around sm:justify-start gap-4 bg-white/90 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-slate-700 w-full sm:w-auto">
         <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
           <input type="radio" name="festadoTipo" value="Activos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"
@@ -163,7 +163,7 @@
     </div>
   </div>
 
-  <!-- [3] Paginador (Dinámico por dispositivo) -->
+  <!-- Paginador (Dinámico por dispositivo) -->
   <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-3 bg-white/70 backdrop-blur-md rounded-xl border border-white/50 mt-4 text-sm text-[#2A2F63]">
     <div>
       Mostrando <span class="font-bold text-[#3E6D9C]">{{ tiposPaginados.length }}</span> de <span class="font-bold text-[#3E6D9C]">{{ tiposFiltrados.length }}</span> tipos
@@ -190,7 +190,7 @@
   </div>
 </div>
 
-<!-- Modal Adicionar / Modificar Tipo (B-8.1 y B-8.2) -->
+<!-- Modal Adicionar / Modificar Tipo -->
 <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 transition-opacity p-4"
   *ngIf="showFormModal">
   <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-white/50 transform transition-all text-left">
@@ -236,7 +236,7 @@
   </div>
 </div>
 
-<!-- Diálogo General de Confirmación y Avisos (B-5) -->
+<!-- Diálogo General de Confirmación y Avisos -->
 <app-ventana-dialogo
   [show]="showConfirmDialog"
   [tipo]="dialogTipo"

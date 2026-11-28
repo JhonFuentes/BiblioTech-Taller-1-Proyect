@@ -18,7 +18,7 @@ export class AsignacionService {
   private menuService = inject(MenuService);
   private apiUrl = 'http://localhost:8080/api/asignaciones';
 
-  // B-17: MEPRO
+  // MEPRO (Procesos por Menú)
   listarProcesosPorMenu(codm: number): Observable<AsignacionItem[]> {
     return this.http.get<AsignacionItem[]>(`${this.apiUrl}/mepro/menu/${codm}`);
   }
@@ -29,7 +29,7 @@ export class AsignacionService {
     );
   }
 
-  // B-18: ROLME
+  // ROLME (Menús por Rol)
   listarMenusPorRol(codr: number): Observable<AsignacionItem[]> {
     return this.http.get<AsignacionItem[]>(`${this.apiUrl}/rolme/rol/${codr}`);
   }
@@ -40,7 +40,7 @@ export class AsignacionService {
     );
   }
 
-  // B-19: ROLUSU
+  // ROLUSU (Roles por Usuario)
   listarRolesPorUsuario(login: string): Observable<AsignacionItem[]> {
     return this.http.get<AsignacionItem[]>(`${this.apiUrl}/rolusu/usuario/${login}`);
   }

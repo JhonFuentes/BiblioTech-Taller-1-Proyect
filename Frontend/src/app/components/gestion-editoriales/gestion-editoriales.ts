@@ -65,12 +65,20 @@ export class GestionEditoriales implements OnInit {
       if (width < 640) {
         this.itemsPorPagina = 5; 
       } else {
-        this.itemsPorPagina = 10; // B-7 PDF: 10 elementos por página
+        this.itemsPorPagina = 10; // 10 elementos por página
       }
       if (this.paginaActual > this.totalPaginas) {
         this.paginaActual = Math.max(1, this.totalPaginas);
       }
     }
+  }
+
+  mostrarExito(mensaje: string) {
+    this.dialogTipo = 'success';
+    this.dialogSoloAceptar = true;
+    this.confirmMensaje = mensaje;
+    this.confirmAccion = () => { this.showConfirmDialog = false; };
+    this.showConfirmDialog = true;
   }
 
   mostrarAviso(mensaje: string) {
@@ -215,7 +223,10 @@ export class GestionEditoriales implements OnInit {
       this.showConfirmDialog = false;
       if (e.code) {
         this.editorialService.eliminar(e.code).subscribe({
-          next: () => this.cargarEditoriales(),
+          next: (res) => {
+            this.cargarEditoriales();
+            this.mostrarExito(res?.message || 'Editorial dada de baja satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al dar de baja editorial')
         });
       }
@@ -228,7 +239,10 @@ export class GestionEditoriales implements OnInit {
       this.showConfirmDialog = false;
       if (e.code) {
         this.editorialService.habilitar(e.code).subscribe({
-          next: () => this.cargarEditoriales(),
+          next: (res) => {
+            this.cargarEditoriales();
+            this.mostrarExito(res?.message || 'Editorial habilitada satisfactoriamente');
+          },
           error: (err) => this.mostrarError(err?.error?.message || 'Error al habilitar editorial')
         });
       }

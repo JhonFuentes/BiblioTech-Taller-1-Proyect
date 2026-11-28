@@ -66,7 +66,7 @@ public class DataInitializer implements CommandLineRunner {
         Menu mCatalogo = ensureMenu("Catálogo Bibliográfico");
         Menu mCirculacion = ensureMenu("Préstamos y Devoluciones");
 
-        // 3. Procesos (B-4 a B-20)
+        // 3. Procesos
         Proceso pUsuarios = ensureProceso("Gestión de Usuarios", "/gestion-usuarios");
         Proceso pRoles = ensureProceso("Gestión de Roles", "/gestion-roles");
         Proceso pMenus = ensureProceso("Gestión de Menús", "/gestion-menus");
@@ -239,7 +239,7 @@ public class DataInitializer implements CommandLineRunner {
             }
         }
 
-        // Asegurar archivo PDF de muestra para B-20.1
+        // Asegurar archivo PDF de muestra para el catálogo digital
         try {
             java.io.File docsDir = new java.io.File("uploads/documentos");
             if (!docsDir.exists()) docsDir.mkdirs();

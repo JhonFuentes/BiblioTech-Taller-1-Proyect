@@ -12,7 +12,7 @@
     </div>
 
     <div class="flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center w-full justify-between pt-3 border-t border-slate-200/60">
-      <!-- Filtro [1] Buscador Nombre o Apellido -->
+      <!-- Filtro Buscador Nombre o Apellido -->
       <div class="relative w-full sm:w-auto sm:flex-1 sm:min-w-[240px]">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none flex items-center justify-center"><lucide-icon name="search" class="w-4 h-4"></lucide-icon></span>
         <input type="text"
@@ -20,7 +20,7 @@
           [(ngModel)]="filtroNombre" (keyup.enter)="aplicarFiltros()" (input)="aplicarFiltros()" placeholder="Buscar por Nombre o Apellido...">
       </div>
 
-      <!-- Filtro [2] Tipo de Personal -->
+      <!-- Filtro Tipo de Personal -->
       <select
         class="w-full sm:w-auto bg-white/90 border border-slate-300 rounded-lg py-2.5 pr-9 pl-4 text-sm transition-all duration-200 focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[position:right_8px_center] bg-no-repeat bg-[length:20px]"
         [(ngModel)]="filtroTipoPer" (change)="aplicarFiltros()">
@@ -29,7 +29,7 @@
         <option value="P">Público</option>
       </select>
 
-      <!-- Filtro [3] Estado (Activos, Bajas, Todos) -->
+      <!-- Filtro Estado (Activos, Bajas, Todos) -->
       <div
         class="w-full sm:w-auto flex items-center justify-around sm:justify-start gap-4 bg-white/90 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-slate-700">
         <label class="flex items-center gap-1.5 cursor-pointer font-semibold"><input type="radio" name="festado"
@@ -290,7 +290,7 @@
         </div>
       </div>
       <div class="flex flex-col col-span-1 sm:col-span-2">
-        <label class="text-sm font-semibold text-slate-500 mb-2">Teléfonos <span class="text-red-500 font-bold">*</span></label>
+        <label class="text-sm font-semibold text-slate-500 mb-2">Teléfonos <span class="text-xs font-normal text-slate-400">(Opcional)</span></label>
         <div class="flex gap-2 mb-2">
           <input type="number"
             class="flex-1 bg-white/90 border border-slate-300 rounded-lg py-2.5 px-4 text-sm transition-all duration-200 focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
@@ -352,9 +352,9 @@
 
     <div class="flex flex-col mt-3">
       <label class="text-sm font-semibold text-slate-500 mb-2">Usuario <span class="text-red-500 font-bold">*</span></label>
-      <input type="text"
+      <input type="text" maxlength="15"
         class="bg-white/90 border border-slate-300 rounded-lg py-2.5 px-4 text-sm transition-all duration-200 focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20 disabled:bg-slate-100 disabled:text-slate-400"
-        [(ngModel)]="accesoData.login" [disabled]="accesoEditMode" placeholder="Nombre de usuario">
+        [(ngModel)]="accesoData.login" [disabled]="accesoEditMode" placeholder="Nombre de usuario (máx. 15 caracteres)">
     </div>
     <div class="flex flex-col mt-3">
       <label class="text-sm font-semibold text-slate-500 mb-2">Contraseña <span class="text-red-500 font-bold">*</span></label>
@@ -380,7 +380,7 @@
   </div>
 </div>
 
-<!-- Diálogo General de Confirmación y Avisos (B-5) -->
+<!-- Diálogo General de Confirmación y Avisos -->
 <app-ventana-dialogo
   [show]="showConfirmDialog"
   [tipo]="dialogTipo"

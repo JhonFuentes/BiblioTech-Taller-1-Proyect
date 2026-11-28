@@ -41,7 +41,7 @@ export class AsignarRolusu implements OnInit {
   cargarUsuarios() {
     this.personaService.listar().subscribe({
       next: (data) => {
-        // B-19: Solo usuarios con credenciales asignadas y activos
+        // Solo usuarios con credenciales asignadas y activos
         this.usuarios = data.filter(p => p.estado === 1 && p.hasLogin && p.login);
         this.filtrarUsuarios();
         if (this.usuariosFiltrados.length > 0 && !this.selectedUsuario) {

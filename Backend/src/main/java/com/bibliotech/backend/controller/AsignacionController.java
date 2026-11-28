@@ -34,7 +34,7 @@ public class AsignacionController {
     private RolUsuRepository rolUsuRepository;
 
     // ==========================================
-    // B-17: MEPRO (Procesos asignados a un Menú)
+    // MEPRO (Procesos asignados a un Menú)
     // ==========================================
     @GetMapping("/mepro/menu/{codm}")
     public ResponseEntity<List<AsignacionItemDTO>> listarProcesosPorMenu(@PathVariable Integer codm) {
@@ -76,7 +76,7 @@ public class AsignacionController {
     }
 
     // ==========================================
-    // B-18: ROLME (Menús asignados a un Rol)
+    // ROLME (Menús asignados a un Rol)
     // ==========================================
     @GetMapping("/rolme/rol/{codr}")
     public ResponseEntity<List<AsignacionItemDTO>> listarMenusPorRol(@PathVariable Integer codr) {
@@ -118,7 +118,7 @@ public class AsignacionController {
     }
 
     // ==========================================
-    // B-19: ROLUSU (Roles asignados a un Usuario)
+    // ROLUSU (Roles asignados a un Usuario)
     // ==========================================
     @GetMapping("/rolusu/usuario/{login}")
     public ResponseEntity<List<AsignacionItemDTO>> listarRolesPorUsuario(@PathVariable String login) {

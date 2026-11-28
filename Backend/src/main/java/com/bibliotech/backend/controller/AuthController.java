@@ -40,7 +40,8 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) {
-        Optional<Usuario> userOpt = usuarioRepository.findByLogin(request.getLogin());
+        String rawLogin = request.getLogin() != null ? request.getLogin().trim() : "";
+        Optional<Usuario> userOpt = usuarioRepository.findByLogin(rawLogin);
 
         if (userOpt.isEmpty()) {
             throw new UserNotFoundException("El usuario no existe");
@@ -87,8 +88,7 @@ public class AuthController {
                 cedula = String.valueOf(datoOpt.get().getCi());
             }
         }
-        String saludos = "Infor";
         
-        return ResponseEntity.ok(new AuthResponse(true, "Login exitoso", fecha, cedula, nombreCompleto, foto, token, user.getLogin(), saludos));
+        return ResponseEntity.ok(new AuthResponse(true, "Login exitoso", fecha, cedula, nombreCompleto, foto, token, user.getLogin()));
     }
 }

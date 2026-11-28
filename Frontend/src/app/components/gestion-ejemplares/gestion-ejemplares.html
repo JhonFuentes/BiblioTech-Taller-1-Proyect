@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700 space-y-5">
-  <!-- SECCIÓN SUPERIOR MAESTRO DE TEXTOS (B-11) -->
+  <!-- SECCIÓN SUPERIOR: MAESTRO DE TEXTOS -->
   <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-5 shadow-sm border border-white/50">
     <div class="flex items-center gap-3 mb-4">
       <div class="w-10 h-10 rounded-xl bg-[#E3F6F5] flex items-center justify-center text-[#3E6D9C] shadow-sm">
@@ -7,52 +7,60 @@
       </div>
       <div>
         <h3 class="text-2xl font-extrabold text-[#2A2F63] m-0 leading-tight">Gestión Ejemplares</h3>
-        <p class="text-xs text-slate-500 m-0 mt-1">Seleccione un texto de la lista superior para gestionar sus copias e inventario</p>
+        <p class="text-xs text-slate-500 m-0 mt-1">Seleccione un texto de la lista superior para gestionar sus copias e
+          inventario</p>
       </div>
     </div>
 
     <!-- Filtros de Textos (Filtro, Editorial, Áreas, Tipos, Activos/Bajas/Todos) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-center mb-4">
-      <div class="relative lg:col-span-2">
-        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none flex items-center justify-center"><lucide-icon name="search" class="w-4 h-4"></lucide-icon></span>
-        <input type="text" [(ngModel)]="filtroTexto" (keyup.enter)="aplicarFiltrosTexto()" (input)="aplicarFiltrosTexto()"
-          class="bg-white border border-slate-300 rounded-lg py-2 pr-3 pl-10 text-xs text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C]"
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center mb-4">
+      <div class="relative lg:col-span-3">
+        <span
+          class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none flex items-center justify-center"><lucide-icon
+            name="search" class="w-4 h-4"></lucide-icon></span>
+        <input type="text" [(ngModel)]="filtroTexto" (keyup.enter)="aplicarFiltrosTexto()"
+          (input)="aplicarFiltrosTexto()"
+          class="bg-white border border-slate-300 rounded-lg py-2 pr-3 pl-10 text-xs sm:text-sm text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C]"
           placeholder="Filtrar texto por Título o Autor...">
       </div>
 
-      <div>
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroEditorial" (change)="aplicarFiltrosTexto()"
-          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs text-slate-700 w-full focus:outline-none">
+          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs sm:text-sm text-slate-700 w-full focus:outline-none">
           <option [ngValue]="null">Todas las editoriales</option>
           <option *ngFor="let e of editoriales" [value]="e.code">{{ e.nombre }}</option>
         </select>
       </div>
 
-      <div>
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroArea" (change)="aplicarFiltrosTexto()"
-          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs text-slate-700 w-full focus:outline-none">
+          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs sm:text-sm text-slate-700 w-full focus:outline-none">
           <option [ngValue]="null">Todas las áreas</option>
           <option *ngFor="let a of areas" [value]="a.coda">{{ a.nombre }}</option>
         </select>
       </div>
 
-      <div>
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroTipo" (change)="aplicarFiltrosTexto()"
-          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs text-slate-700 w-full focus:outline-none">
+          class="bg-white border border-slate-300 rounded-lg py-2 px-3 text-xs sm:text-sm text-slate-700 w-full focus:outline-none">
           <option [ngValue]="null">Todos los tipos</option>
           <option *ngFor="let tp of tiposDisponibles" [value]="tp.codtipo">{{ tp.nombre }}</option>
         </select>
       </div>
 
-      <div class="flex items-center justify-around gap-2 bg-white border border-slate-300 rounded-lg px-2 py-2 text-xs text-slate-700">
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexEj" value="Activos" [(ngModel)]="filtroEstadoTexto" (change)="aplicarFiltrosTexto()"> Activos
+      <div
+        class="sm:col-span-2 lg:col-span-3 flex items-center justify-around gap-3 bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexEj" value="Activos" [(ngModel)]="filtroEstadoTexto"
+            (change)="aplicarFiltrosTexto()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Activos
         </label>
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexEj" value="Bajas" [(ngModel)]="filtroEstadoTexto" (change)="aplicarFiltrosTexto()"> Bajas
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexEj" value="Bajas" [(ngModel)]="filtroEstadoTexto"
+            (change)="aplicarFiltrosTexto()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Bajas
         </label>
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexEj" value="Todos" [(ngModel)]="filtroEstadoTexto" (change)="aplicarFiltrosTexto()"> Todos
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexEj" value="Todos" [(ngModel)]="filtroEstadoTexto"
+            (change)="aplicarFiltrosTexto()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Todos
         </label>
       </div>
     </div>
@@ -62,17 +70,28 @@
       <table class="w-full border-collapse min-w-[650px]">
         <thead>
           <tr>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-12 rounded-tl-2xl">#</th>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">Título</th>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">Área</th>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">Editorial</th>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center">Tipos</th>
-            <th class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-24 rounded-tr-2xl">Estado</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-12 rounded-tl-2xl">
+              #</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">
+              Título</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">
+              Área</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left">
+              Editorial</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center">
+              Tipos</th>
+            <th
+              class="bg-[#A7E0DB] p-2.5 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-24 rounded-tr-2xl">
+              Estado</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let t of textosPaginados"
-            (click)="seleccionarTexto(t)"
+          <tr *ngFor="let t of textosPaginados" (click)="seleccionarTexto(t)"
             [ngClass]="selectedCodt === t.codt ? 'bg-[#E3F6F5]/80 font-semibold' : 'hover:bg-slate-50'"
             class="border-b border-slate-200 cursor-pointer transition-colors text-xs">
             <td class="p-2.5 text-center">
@@ -83,7 +102,8 @@
             <td class="p-2.5 text-slate-700">{{ t.areaNombre }}</td>
             <td class="p-2.5 text-slate-700">{{ t.editorialNombre }}</td>
             <td class="p-2.5 text-center">
-              <span *ngFor="let tp of t.tipos" class="inline-block bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] mx-0.5">
+              <span *ngFor="let tp of t.tipos"
+                class="inline-block bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] mx-0.5">
                 {{ tp.tipoNombre }}
               </span>
             </td>
@@ -106,8 +126,7 @@
     <div class="flex justify-center items-center gap-1.5 mt-3 text-xs">
       <button [disabled]="paginaTextoActual === 1" (click)="paginaTextoActual = paginaTextoActual - 1"
         class="bg-white border border-slate-200 py-1 px-2.5 rounded-lg font-semibold text-slate-600 disabled:opacity-40">&lt;&lt;</button>
-      <button *ngFor="let pag of paginasTextoArray"
-        (click)="paginaTextoActual = pag"
+      <button *ngFor="let pag of paginasTextoArray" (click)="paginaTextoActual = pag"
         [ngClass]="paginaTextoActual === pag ? 'bg-[#3E6D9C] text-white border-[#3E6D9C]' : 'bg-white text-slate-600 border-slate-200'"
         class="border py-1 px-2.5 rounded-lg font-bold cursor-pointer">
         {{ pag }}
@@ -124,13 +143,20 @@
     </div>
 
     <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
-      <!-- [1] Opciones Activos / Bajas -->
-      <div class="flex items-center gap-4 bg-white border border-slate-300 rounded-lg px-4 py-2 text-xs text-slate-700">
-        <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
-          <input type="radio" name="festEj" value="Activos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"> Activos
+      <!-- Opciones Activos / Bajas / Todos -->
+      <div
+        class="flex items-center justify-around sm:justify-start gap-4 bg-white border border-slate-300 rounded-lg px-4 py-2 text-xs sm:text-sm text-slate-700">
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="festEj" value="Activos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"
+            class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Activos
         </label>
-        <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
-          <input type="radio" name="festEj" value="Bajas" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"> Bajas
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="festEj" value="Bajas" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"
+            class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Bajas
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="festEj" value="Todos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"
+            class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Todos
         </label>
       </div>
 
@@ -150,10 +176,18 @@
       <table class="w-full border-collapse min-w-[500px]">
         <thead>
           <tr>
-            <th class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left rounded-tl-2xl">CodInv.</th>
-            <th class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center">Disponible</th>
-            <th class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-32">Estado</th>
-            <th class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-36 rounded-tr-2xl">Acciones</th>
+            <th
+              class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-left rounded-tl-2xl">
+              CodInv.</th>
+            <th
+              class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center">
+              Disponible</th>
+            <th
+              class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-32">
+              Estado</th>
+            <th
+              class="bg-[#A7E0DB] p-3 text-xs uppercase tracking-wider text-[#2A2F63] border-b-2 border-[#5FB0C9] text-center w-36 rounded-tr-2xl">
+              Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -164,10 +198,12 @@
               {{ e.codinv }}
             </td>
             <td class="p-3 text-center">
-              <span *ngIf="e.disponible === 1" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+              <span *ngIf="e.disponible === 1"
+                class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
                 Libre
               </span>
-              <span *ngIf="e.disponible === 0" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+              <span *ngIf="e.disponible === 0"
+                class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
                 Ocupado
               </span>
             </td>
@@ -203,8 +239,7 @@
                   <lucide-icon name="more-vertical" class="w-4 h-4"></lucide-icon>
                 </button>
 
-                <div *ngIf="menuAccionesAbierto === e.codinv"
-                  (click)="$event.stopPropagation()"
+                <div *ngIf="menuAccionesAbierto === e.codinv" (click)="$event.stopPropagation()"
                   class="absolute right-8 top-0 z-50 w-40 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 text-left animate-fadeIn">
                   <button
                     class="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 flex items-center gap-2.5"
@@ -228,23 +263,24 @@
 
           <tr *ngIf="ejemplaresFiltrados.length === 0">
             <td colspan="4" class="p-8 text-center text-slate-400 text-xs">
-              {{ selectedCodt ? 'No hay ejemplares registrados para este texto en el estado seleccionado.' : 'Seleccione un texto en la tabla superior para gestionar sus ejemplares.' }}
+              {{ selectedCodt ? 'No hay ejemplares registrados para este texto en el estado seleccionado.' : 'Seleccione
+              un texto en la tabla superior para gestionar sus ejemplares.' }}
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- [2] Paginador Detalle de Ejemplares (10 elementos por página) -->
+    <!-- Paginador Detalle de Ejemplares (10 elementos por página) -->
     <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-3 mt-3 text-xs text-[#2A2F63]">
       <div>
-        Mostrando <strong>{{ ejemplaresPaginados.length }}</strong> de <strong>{{ ejemplaresFiltrados.length }}</strong> ejemplares ({{ itemsPorPagina }} por pág.)
+        Mostrando <strong>{{ ejemplaresPaginados.length }}</strong> de <strong>{{ ejemplaresFiltrados.length }}</strong>
+        ejemplares ({{ itemsPorPagina }} por pág.)
       </div>
       <div class="flex items-center gap-1.5 flex-wrap justify-center">
         <button [disabled]="paginaActual === 1" (click)="paginaActual = paginaActual - 1"
           class="bg-white border border-slate-200 py-1 px-2.5 rounded-lg font-semibold text-slate-600 disabled:opacity-40">&lt;&lt;</button>
-        <button *ngFor="let pag of paginasArray"
-          (click)="paginaActual = pag"
+        <button *ngFor="let pag of paginasArray" (click)="paginaActual = pag"
           [ngClass]="paginaActual === pag ? 'bg-[#3E6D9C] text-white border-[#3E6D9C]' : 'bg-white text-slate-600 border-slate-200'"
           class="border py-1 px-2.5 rounded-lg font-bold cursor-pointer">
           {{ pag }}
@@ -256,27 +292,32 @@
   </div>
 
   <!-- Modal Adicionar / Modificar Ejemplar -->
-  <div *ngIf="showFormModal" class="fixed inset-0 bg-[#2A2F63]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-    <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/50 w-full max-w-md my-auto">
+  <div *ngIf="showFormModal"
+    class="fixed inset-0 bg-[#2A2F63]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div
+      class="bg-white/95 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/50 w-full max-w-md my-auto">
       <div class="flex items-center justify-between border-b-2 border-[#A7E0DB] pb-3 mb-5">
         <h3 class="text-xl font-extrabold text-[#2A2F63] m-0 flex items-center gap-2">
           <lucide-icon [name]="editMode ? 'pencil' : 'bookmark'" class="w-5 h-5 text-[#3E6D9C]"></lucide-icon>
           {{ editMode ? 'Modificar Datos del Ejemplar' : 'Adicionar Nuevo Ejemplar' }}
         </h3>
-        <button (click)="cerrarModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><lucide-icon name="x" class="w-5 h-5"></lucide-icon></button>
+        <button (click)="cerrarModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><lucide-icon name="x"
+            class="w-5 h-5"></lucide-icon></button>
       </div>
       <div class="space-y-4 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">Texto Seleccionado:</label>
-          <div class="bg-slate-100/80 border border-slate-200 p-3 rounded-xl text-slate-800 font-semibold">{{ selectedTexto?.titulo }}</div>
+          <div class="bg-slate-100/80 border border-slate-200 p-3 rounded-xl text-slate-800 font-semibold">{{
+            selectedTexto?.titulo }}</div>
         </div>
 
         <!-- Adicionar Nuevo Ejemplar -->
         <div *ngIf="!editMode">
-          <label class="block font-bold text-slate-700 mb-1">Nro. Inventario: <span class="text-red-500 font-bold">*</span></label>
+          <label class="block font-bold text-slate-700 mb-1">Nro. Inventario: <span
+              class="text-red-500 font-bold">*</span></label>
           <input type="number" [(ngModel)]="currentEjemplar.codinv"
             class="w-full border border-slate-300 rounded-xl p-2.5 text-sm focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20"
-            placeholder="Ingrese Nro. de Inventario (o deje vacío para autogenerar)">
+            placeholder="Ingrese Nro. de Inventario">
         </div>
 
         <!-- Modificar Datos del Ejemplar (Dato Anterior y Nro. Inventario Nuevo) -->
@@ -286,7 +327,8 @@
             <span class="font-mono font-extrabold text-sm text-[#2A2F63]">{{ datoAnteriorCodinv }}</span>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Nro. Inventario Nuevo: <span class="text-red-500 font-bold">*</span></label>
+            <label class="block font-bold text-slate-700 mb-1">Nro. Inventario Nuevo: <span
+                class="text-red-500 font-bold">*</span></label>
             <input type="number" [(ngModel)]="nuevoCodinv"
               class="w-full border border-slate-300 rounded-xl p-2.5 text-sm focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20"
               placeholder="Ingrese el nuevo número de inventario">
@@ -307,12 +349,7 @@
   </div>
 
   <!-- Diálogo Universal Modal -->
-  <app-ventana-dialogo
-    [show]="showConfirmDialog"
-    [tipo]="dialogTipo"
-    [mensaje]="confirmMensaje"
-    [soloAceptar]="dialogSoloAceptar"
-    (confirm)="onConfirmDialog()"
-    (cancel)="onCancelDialog()">
+  <app-ventana-dialogo [show]="showConfirmDialog" [tipo]="dialogTipo" [mensaje]="confirmMensaje"
+    [soloAceptar]="dialogSoloAceptar" (confirm)="onConfirmDialog()" (cancel)="onCancelDialog()">
   </app-ventana-dialogo>
 </div>

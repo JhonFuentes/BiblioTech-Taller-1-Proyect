@@ -10,12 +10,11 @@ public class AuthResponse {
     private String foto;
     private String token;
     private String username;
-    private String saludos;
 
     public AuthResponse() {
     }
 
-    public AuthResponse(boolean success, String message, String fecha, String cedula, String user, String foto, String token, String username, String saludos) {
+    public AuthResponse(boolean success, String message, String fecha, String cedula, String user, String foto, String token, String username) {
         this.success = success;
         this.message = message;
         this.fecha = fecha;
@@ -24,7 +23,6 @@ public class AuthResponse {
         this.foto = foto;
         this.token = token;
         this.username = username;
-        this.saludos = saludos;
     }
 
     public boolean isSuccess() {
@@ -89,13 +87,5 @@ public class AuthResponse {
 
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getSaludos() {
-        return saludos;
-    }
-
-    public void setSaludos(String saludos) {
-        this.saludos = saludos;
     }
 }

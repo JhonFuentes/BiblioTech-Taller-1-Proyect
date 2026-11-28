@@ -1,0 +1,108 @@
+<ion-content [fullscreen]="true">
+  <div style="min-height: 100%; background: linear-gradient(155deg, #2A2F63 0%, #3E6D9C 52%, #5FB0C9 100%); display: flex; flex-direction: column; justify-content: center; padding: 24px; position: relative;">
+
+    <!-- Botón Configurar IP Servidor Wi-Fi superior izquierdo -->
+    <button type="button" (click)="abrirConfigServidor()" title="Configurar IP del Servidor Wi-Fi"
+      style="position: absolute; top: 18px; left: 18px; height: 42px; padding: 0 12px; border-radius: 14px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #ffffff; display: flex; align-items: center; gap: 6px; cursor: pointer; backdrop-filter: blur(8px); font-size: 11px; font-weight: 700;">
+      <ion-icon name="wifi-outline" style="font-size: 18px;"></ion-icon>
+      <span>IP Wi-Fi</span>
+    </button>
+
+    <!-- Botón Modo Oscuro / Claro  -->
+    <button type="button" (click)="theme.toggle()" title="Cambiar tema"
+      style="position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px);">
+      <ion-icon [name]="theme.isDark ? 'sunny-outline' : 'moon-outline'" style="font-size: 20px;"></ion-icon>
+    </button>
+
+    <!-- Logo Oficial del Frontend Web -->
+    <div style="text-align: center; color: #ffffff; margin-bottom: 24px;">
+      <div style="width: 104px; height: 104px; border-radius: 26px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 2px solid #A7E0DB; box-shadow: 0 8px 24px rgba(0,0,0,0.2); padding: 10px;">
+        <img src="assets/Logo_BiblioTech.png" alt="Logo BiblioTech" width="80" height="80" style="width: 100%; height: 100%; object-fit: contain;" />
+      </div>
+      <span style="display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 8px;">
+        Portal de Lectores y Estudiantes
+      </span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;">BiblioTech</h1>
+      <p style="margin: 6px 0 0; font-size: 13px; color: rgba(227, 246, 245, 0.92);">
+        Inicie sesión para consultar los préstamos otorgados a su cuenta
+      </p>
+    </div>
+
+    <!-- Tarjeta de Login Exclusiva para Lectores / Estudiantes -->
+    <div class="glass-card" style="padding: 26px 22px; max-width: 400px; width: 100%; margin: 0 auto;">
+      <h2 class="card-title" style="margin: 0 0 18px; font-size: 18px; font-weight: 800; color: #2A2F63; text-align: center; border-bottom: 2px solid #A7E0DB; padding-bottom: 10px;">
+        Acceso de Lector / Estudiante
+      </h2>
+
+      <div style="margin-bottom: 16px;">
+        <label class="field-label" style="display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px;">
+          Usuario <span class="required-star">*</span>
+        </label>
+        <div style="position: relative;">
+          <ion-icon name="person-outline" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 18px;"></ion-icon>
+          <input type="text" [(ngModel)]="login" (keyup.enter)="ingresar()"
+            placeholder="Ingrese su nombre de usuario (ej. juan)"
+            class="app-input"
+            style="width: 100%; padding: 11px 12px 11px 38px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; color: #1e293b; background: #ffffff; outline: none; box-sizing: border-box;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom: 22px;">
+        <label class="field-label" style="display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px;">
+          Contraseña <span class="required-star">*</span>
+        </label>
+        <div style="position: relative;">
+          <ion-icon name="lock-closed-outline" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 18px;"></ion-icon>
+          <input type="password" [(ngModel)]="password" (keyup.enter)="ingresar()"
+            placeholder="••••••••"
+            class="app-input"
+            style="width: 100%; padding: 11px 12px 11px 38px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; color: #1e293b; background: #ffffff; outline: none; box-sizing: border-box;" />
+        </div>
+      </div>
+
+      <ion-button expand="block" [disabled]="cargando" (click)="ingresar()" style="--border-radius: 12px; font-weight: 700; height: 46px;">
+        <ion-spinner *ngIf="cargando" name="crescent" style="margin-right: 8px;"></ion-spinner>
+        <ion-icon *ngIf="!cargando" name="log-in-outline" slot="start"></ion-icon>
+        {{ cargando ? 'Verificando...' : 'Ver Mis Préstamos' }}
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Modal de Configuración de IP Wi-Fi del Servidor Backend -->
+  <div *ngIf="showServerModal" class="modal-blur-overlay" (click)="showServerModal = false">
+    <div class="modal-blur-card" style="padding: 24px; max-width: 360px;" (click)="$event.stopPropagation()">
+      <h3 class="card-title" style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #2A2F63; text-align: center;">
+        Servidor Backend (Wi-Fi Local)
+      </h3>
+      <p class="card-subtext" style="margin: 0 0 14px; font-size: 12px; color: #475569; text-align: center; line-height: 1.4;">
+        Dirección IP local de la PC donde corre el Backend Spring Boot (Puerto 8080):
+      </p>
+      <input type="text" [(ngModel)]="serverUrlInput"
+        placeholder="http://192.168.1.42:8080"
+        class="app-input"
+        style="width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; color: #1e293b; background: #ffffff; outline: none; box-sizing: border-box; margin-bottom: 16px;" />
+      <div style="display: flex; gap: 10px;">
+        <ion-button expand="block" fill="outline" style="flex: 1;" (click)="restaurarServidorPorDefecto()">
+          Por Defecto
+        </ion-button>
+        <ion-button expand="block" style="flex: 1;" (click)="guardarConfigServidor()">
+          Guardar IP
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Aviso / Error con fondo claro tipo Blur -->
+  <div *ngIf="showModal" class="modal-blur-overlay" (click)="showModal = false">
+    <div class="modal-blur-card" style="padding: 24px; max-width: 340px; text-align: center;" (click)="$event.stopPropagation()">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+        <ion-icon name="alert-circle-outline" style="font-size: 30px;"></ion-icon>
+      </div>
+      <h3 class="card-title" style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #2A2F63;">Aviso de Acceso</h3>
+      <p class="card-subtext" style="margin: 0 0 18px; font-size: 13px; color: #475569; line-height: 1.5;">{{ modalMensaje }}</p>
+      <ion-button expand="block" (click)="showModal = false" style="--border-radius: 10px; font-weight: 700;">
+        Aceptar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

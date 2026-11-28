@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BiblioTech Móvil</string>
+    <string name="title_activity_main">BiblioTech Móvil</string>
+    <string name="package_name">com.bibliotech.movil</string>
+    <string name="custom_url_scheme">com.bibliotech.movil</string>
+</resources>

@@ -1,6 +1,5 @@
 -- Script de creación de Base de Datos para BiblioTech
 -- Motor: PostgreSQL
--- Basado estrictamente en el Diccionario de Datos del Proyecto 2026
 
 -- 1. CREACIÓN DE TABLAS MAESTRAS (Sin dependencias)
 
@@ -56,7 +55,7 @@ CREATE TABLE MENUS (
 );
 
 CREATE TABLE PROCESOS (
-    codp SERIAL PRIMARY KEY, -- Restaurado a CODP tal y como está en el PDF
+    codp SERIAL PRIMARY KEY,
     nombre VARCHAR(40) NOT NULL,
     enlace VARCHAR(60) NOT NULL,
     estado INT NOT NULL DEFAULT 1 CHECK (estado IN (0, 1))

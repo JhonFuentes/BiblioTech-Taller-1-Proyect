@@ -1,5 +1,5 @@
 <div class="p-4 md:p-6 max-w-7xl mx-auto font-sans text-slate-700">
-  <!-- Cabecera y Filtros (B-10) -->
+  <!-- Cabecera y Filtros -->
   <div class="bg-white/70 backdrop-blur-md rounded-2xl p-4 md:p-5 shadow-sm border border-white/50 flex flex-col gap-4 mb-4">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
       <div class="flex items-center gap-3">
@@ -20,18 +20,18 @@
       </button>
     </div>
 
-    <!-- Barra de Filtros Multifactorial (B-10: Filtro [1], Editorial [2], Áreas [3], Tipos [4], Estado [5]) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-center">
-      <!-- [1] Filtro Título/Autor -->
-      <div class="relative lg:col-span-2">
+    <!-- Barra de Filtros Multifactorial (Filtro, Editorial, Áreas, Tipos, Estado) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+      <!-- Filtro Título/Autor -->
+      <div class="relative lg:col-span-3">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none flex items-center justify-center"><lucide-icon name="search" class="w-4 h-4"></lucide-icon></span>
         <input type="text"
           class="bg-white/90 border border-slate-300 rounded-lg py-2 pr-3 pl-10 text-sm text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C] focus:ring-2 focus:ring-[#3E6D9C]/20"
           [(ngModel)]="filtro" (keyup.enter)="aplicarFiltros()" (input)="aplicarFiltros()" placeholder="Buscar por Título o Autor...">
       </div>
 
-      <!-- [2] Filtro Editorial -->
-      <div>
+      <!-- Filtro Editorial -->
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroEditorial" (change)="aplicarFiltros()"
           class="bg-white/90 border border-slate-300 rounded-lg py-2 px-3 text-sm text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C]">
           <option [ngValue]="null">Todas las editoriales</option>
@@ -39,8 +39,8 @@
         </select>
       </div>
 
-      <!-- [3] Filtro Área -->
-      <div>
+      <!-- Filtro Área -->
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroArea" (change)="aplicarFiltros()"
           class="bg-white/90 border border-slate-300 rounded-lg py-2 px-3 text-sm text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C]">
           <option [ngValue]="null">Todas las áreas</option>
@@ -48,8 +48,8 @@
         </select>
       </div>
 
-      <!-- [4] Filtro Tipos -->
-      <div>
+      <!-- Filtro Tipos -->
+      <div class="lg:col-span-2">
         <select [(ngModel)]="filtroTipo" (change)="aplicarFiltros()"
           class="bg-white/90 border border-slate-300 rounded-lg py-2 px-3 text-sm text-slate-700 w-full focus:outline-none focus:border-[#3E6D9C]">
           <option [ngValue]="null">Todos los tipos</option>
@@ -57,16 +57,16 @@
         </select>
       </div>
 
-      <!-- [5] Filtro Estado -->
-      <div class="flex items-center justify-around gap-2 bg-white/90 border border-slate-300 rounded-lg px-2 py-2 text-xs text-slate-700">
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexto" value="Activos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"> Activos
+      <!-- Filtro Estado -->
+      <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-around gap-3 bg-white/90 border border-slate-300 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexto" value="Activos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Activos
         </label>
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexto" value="Bajas" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"> Bajas
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexto" value="Bajas" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Bajas
         </label>
-        <label class="flex items-center gap-1 cursor-pointer font-semibold">
-          <input type="radio" name="fEstTexto" value="Todos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()"> Todos
+        <label class="flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap">
+          <input type="radio" name="fEstTexto" value="Todos" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()" class="text-[#3E6D9C] focus:ring-[#3E6D9C]"> Todos
         </label>
       </div>
     </div>
@@ -186,7 +186,7 @@
     </div>
   </div>
 
-  <!-- [9] Paginador (15 elementos por página) -->
+  <!-- Paginador (15 elementos por página) -->
   <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-3 bg-white/70 backdrop-blur-md rounded-xl border border-white/50 mt-4 text-sm text-[#2A2F63]">
     <div class="text-xs sm:text-sm font-medium">
       Mostrando <span class="font-bold text-[#3E6D9C]">{{ textosPaginados.length }}</span> de <span class="font-bold text-[#3E6D9C]">{{ textosFiltrados.length }}</span> textos

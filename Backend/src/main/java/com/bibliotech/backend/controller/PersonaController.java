@@ -168,11 +168,6 @@ public class PersonaController {
         if (!tieneAp && !tieneAm) {
             return "Debe ingresar por lo menos un apellido (Paterno o Materno)";
         }
-        List<String> telsValidos = dto.getTelefonos() == null ? List.of() :
-                dto.getTelefonos().stream().filter(t -> t != null && !t.trim().isEmpty()).toList();
-        if (telsValidos.isEmpty()) {
-            return "Debe registrar por lo menos un número de teléfono";
-        }
         Optional<Dato> porCi = datoRepository.findById(dto.getCi());
         if (porCi.isPresent() && (excludeCodper == null || !porCi.get().getCodper().equals(excludeCodper))) {
             return "La cédula " + dto.getCi() + " ya está registrada para otra persona";
@@ -246,7 +241,7 @@ public class PersonaController {
         }
         personaRepository.save(p);
 
-        // Actualizar Cédula de Identidad (Dato)
+        
         Optional<Dato> dOpt = datoRepository.findByCodper(id);
         if (dto.getCi() != null) {
             if (dOpt.isPresent()) {
@@ -304,7 +299,7 @@ public class PersonaController {
         Persona p = pOpt.get();
         p.setEstado(0);
         personaRepository.save(p);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Usuario dado de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -314,7 +309,7 @@ public class PersonaController {
         Persona p = pOpt.get();
         p.setEstado(1);
         personaRepository.save(p);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Usuario habilitado satisfactoriamente"));
     }
 
     @Autowired
@@ -324,14 +319,22 @@ public class PersonaController {
     public ResponseEntity<?> asignarAcceso(@PathVariable Integer id, @RequestBody AccesoDTO acceso) {
         Optional<Persona> pOpt = personaRepository.findById(id);
         if (pOpt.isEmpty()) return ResponseEntity.notFound().build();
+
+        String login = acceso.getLogin() != null ? acceso.getLogin().trim() : "";
+        if (login.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "El nombre de usuario es obligatorio"));
+        }
+        if (login.length() > 15) {
+            return ResponseEntity.badRequest().body(Map.of("message", "El nombre de usuario no puede exceder los 15 caracteres"));
+        }
         
-        Optional<Usuario> userOpt = usuarioRepository.findByLogin(acceso.getLogin());
+        Optional<Usuario> userOpt = usuarioRepository.findByLogin(login);
         if (userOpt.isPresent()) {
             return ResponseEntity.badRequest().body(Map.of("message", "El nombre de usuario ya está en uso"));
         }
         
         Usuario u = new Usuario();
-        u.setLogin(acceso.getLogin());
+        u.setLogin(login);
         u.setPasswd(passwordEncoder.encode(acceso.getPassword()));
         u.setEstado(1);
         u.setPersona(pOpt.get());

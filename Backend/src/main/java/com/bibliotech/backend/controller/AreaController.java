@@ -107,7 +107,7 @@ public class AreaController {
         Area actual = opt.get();
         actual.setEstado(0);
         areaRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Área dada de baja satisfactoriamente"));
     }
 
     @PostMapping("/{id}/activar")
@@ -119,6 +119,6 @@ public class AreaController {
         Area actual = opt.get();
         actual.setEstado(1);
         areaRepository.save(actual);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("message", "Área habilitada satisfactoriamente"));
     }
 }
